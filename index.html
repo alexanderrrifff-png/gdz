@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ГДЗ от Кирюхи</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: дружелюбный, школьный, быстрый — найти номер за 4 клика
+   IDEA: тетрадь в клетку с красными полями
+   PICTURE: сам выбор (класс → учебник → страница → номер) и раскрытое решение
+   COLOUR/TYPE: бумага, синие чернила, красная линия полей; Caveat для рукописных акцентов, Nunito для текста
+   LAYOUT: шаги сверху вниз, решение в карточке-листке под ними */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfaf6,#14171c);--paper:light-dark(#ffffff,#1b1f26);
+  --grid:light-dark(#dfe8f5,#232a35);--ink:light-dark(#1b2230,#e6e9ef);--muted:light-dark(#5f6878,#9aa3b2);
+  --blue:light-dark(#1f4fd1,#7ea2ff);--blue-soft:light-dark(#e8eefc,#22304f);--red:light-dark(#e0413b,#ff7a73);
+  --line:light-dark(#d9dde5,#2c333f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap;padding-block:8px}
+.logo{font:700 34px/1 Caveat,cursive;color:var(--blue);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--red)}
+.jump{display:flex;gap:8px;align-items:center}
+.jump input{width:130px}
+input{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-height:44px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{padding-block:28px 64px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);padding-left:clamp(34px,5vw,56px);position:relative;box-shadow:0 1px 0 var(--line),0 10px 30px -20px rgba(0,0,0,.35)}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:clamp(20px,3vw,36px);border-left:2px solid var(--red);opacity:.55}
+h1{font:700 clamp(34px,5vw,48px)/1.05 Caveat,cursive;margin:0 0 6px;color:var(--blue);text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 22px}
+.step{margin-top:22px}
+.step h2{font-size:15px;font-weight:800;color:var(--muted);margin:0 0 10px;display:flex;gap:10px;align-items:baseline}
+.step h2 b{font:700 24px/1 Caveat,cursive;color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:700;min-width:48px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.book{font:inherit;text-align:left;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;min-height:44px}
+.book:hover{border-color:var(--blue)}
+.book[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft)}
+.book strong{display:block;font-size:17px}
+.book small{display:block;color:var(--muted);font-size:14px}
+.book .cnt{margin-top:6px;color:var(--blue);font-weight:700}
+.empty{color:var(--muted);font-style:italic;margin:0}
+.answer{margin-top:28px;border-top:2px dashed var(--line);padding-top:24px}
+.answer h3{font:700 clamp(30px,4vw,40px)/1.05 Caveat,cursive;margin:0 0 4px}
+.where{color:var(--muted);font-size:15px;margin:0 0 16px}
+.cond{background:var(--blue-soft);border-radius:10px;padding:12px 16px;margin:0 0 18px}
+.cond b{display:block;font-size:14px;color:var(--muted)}
+ol.sol{margin:0 0 18px;padding-left:22px}
+ol.sol li{margin:6px 0}
+.res{display:inline-block;font:700 28px/1.2 Caveat,cursive;color:var(--red);border:2px solid var(--red);border-radius:10px;padding:4px 14px;transform:rotate(-1.5deg)}
+.res span{font:700 15px Nunito,sans-serif;color:var(--muted);margin-right:8px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+.nav .chip{font-weight:600}
+.hint{color:var(--muted);font-size:15px;margin-top:10px}
+.demo-note{font-size:14px;color:var(--muted);margin:18px 0 0}
+footer{color:var(--muted);font-size:14px;padding-bottom:32px;text-align:center}
+@media(max-width:600px){.jump input{width:96px}.logo{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="logo" href="#">ГДЗ от <span>Кирюхи</span></a>
+  <form class="jump" id="jump" aria-label="Быстрый переход к номеру">
+    <input id="jumpIn" inputmode="numeric" placeholder="№ задания" aria-label="Номер задания">
+    <button class="chip" type="submit">Найти</button>
+  </form>
+</div></header>
+
+<main class="wrap">
+  <div class="sheet">
+    <h1>Готовые домашние задания</h1>
+    <p class="sub">Выбери класс, учебник, страницу и номер: решение с объяснением появится ниже.</p>
+    <div id="app"></div>
+  </div>
+</main>
+<footer>ГДЗ от Кирюхи · решения для самопроверки</footer>
+
+<!-- ================= ДАННЫЕ =================
+  Чтобы добавить учебник или решение, допишите объект в "books".
+  id учебника — только латиница и цифры, без дефисов.
+  Каждое задание: n — номер, q — условие (можно пустым), steps — шаги решения, a — ответ.
+============================================== -->
+<script id="data" type="application/json">
+{
+ "subjects": {
+  "math": "Математика",
+  "alg": "Алгебра",
+  "geom": "Геометрия",
+  "rus": "Русский язык",
+  "demo": "Примеры решений"
+ },
+ "books": [
+  {
+   "id": "moro1",
+   "grade": 1,
+   "subject": "math",
+   "title": "Математика. 1 класс",
+   "authors": "Моро М.И., Волкова С.И., Степанова С.В. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    },
+    {
+     "n": 2,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "kanakina1",
+   "grade": 1,
+   "subject": "rus",
+   "title": "Русский язык. 1 класс",
+   "authors": "Канакина В.П., Горецкий В.Г.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "moro2",
+   "grade": 2,
+   "subject": "math",
+   "title": "Математика. 2 класс",
+   "authors": "Моро М.И., Волкова С.И., Степанова С.В. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    },
+    {
+     "n": 2,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "kanakina2",
+   "grade": 2,
+   "subject": "rus",
+   "title": "Русский язык. 2 класс",
+   "authors": "Канакина В.П., Горецкий В.Г.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    },
+    {
+     "n": 2,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "moro3",
+   "grade": 3,
+   "subject": "math",
+   "title": "Математика. 3 класс",
+   "authors": "Моро М.И., Волкова С.И., Степанова С.В. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    },
+    {
+     "n": 2,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "kanakina3",
+   "grade": 3,
+   "subject": "rus",
+   "title": "Русский язык. 3 класс",
+   "authors": "Канакина В.П., Горецкий В.Г.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    },
+    {
+     "n": 2,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "moro4",
+   "grade": 4,
+   "subject": "math",
+   "title": "Математика. 4 класс",
+   "authors": "Моро М.И., Волкова С.И., Степанова С.В. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    },
+    {
+     "n": 2,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "kanakina4",
+   "grade": 4,
+   "subject": "rus",
+   "title": "Русский язык. 4 класс",
+   "authors": "Канакина В.П., Горецкий В.Г.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    },
+    {
+     "n": 2,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "vilenkin5",
+   "grade": 5,
+   "subject": "math",
+   "title": "Математика. 5 класс",
+   "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    },
+    {
+     "n": 2,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "ladyzh5",
+   "grade": 5,
+   "subject": "rus",
+   "title": "Русский язык. 5 класс",
+   "authors": "Ладыженская Т.А., Баранов М.Т., Тростенцова Л.А. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    },
+    {
+     "n": 2,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "vilenkin6",
+   "grade": 6,
+   "subject": "math",
+   "title": "Математика. 6 класс",
+   "authors": "Виленкин Н.Я., Жохов В.И., Чесноков А.С. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    },
+    {
+     "n": 2,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "ladyzh6",
+   "grade": 6,
+   "subject": "rus",
+   "title": "Русский язык. 6 класс",
+   "authors": "Ладыженская Т.А., Баранов М.Т., Тростенцова Л.А. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    },
+    {
+     "n": 2,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "makar7",
+   "grade": 7,
+   "subject": "alg",
+   "title": "Алгебра. 7 класс",
+   "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "atan79g7",
+   "grade": 7,
+   "subject": "geom",
+   "title": "Геометрия. 7–9 классы",
+   "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "makar8",
+   "grade": 8,
+   "subject": "alg",
+   "title": "Алгебра. 8 класс",
+   "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "atan79g8",
+   "grade": 8,
+   "subject": "geom",
+   "title": "Геометрия. 7–9 классы",
+   "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "makar9",
+   "grade": 9,
+   "subject": "alg",
+   "title": "Алгебра. 9 класс",
+   "authors": "Макарычев Ю.Н., Миндюк Н.Г., Нешков К.И. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "atan79g9",
+   "grade": 9,
+   "subject": "geom",
+   "title": "Геометрия. 7–9 классы",
+   "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "baranov7",
+   "grade": 7,
+   "subject": "rus",
+   "title": "Русский язык. 7 класс",
+   "authors": "Баранов М.Т., Ладыженская Т.А., Тростенцова Л.А. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    },
+    {
+     "n": 2,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "trost8",
+   "grade": 8,
+   "subject": "rus",
+   "title": "Русский язык. 8 класс",
+   "authors": "Тростенцова Л.А., Ладыженская Т.А., Дейкина А.Д. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "trost9",
+   "grade": 9,
+   "subject": "rus",
+   "title": "Русский язык. 9 класс",
+   "authors": "Тростенцова Л.А., Ладыженская Т.А., Дейкина А.Д. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "alimov10",
+   "grade": 10,
+   "subject": "alg",
+   "title": "Алгебра и начала математического анализа. 10–11 классы",
+   "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "atan1011g10",
+   "grade": 10,
+   "subject": "geom",
+   "title": "Геометрия. 10–11 классы",
+   "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "rybch10",
+   "grade": 10,
+   "subject": "rus",
+   "title": "Русский язык. 10–11 классы",
+   "authors": "Рыбченкова Л.М., Александрова О.М., Нарушевич А.Г. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "alimov11",
+   "grade": 11,
+   "subject": "alg",
+   "title": "Алгебра и начала математического анализа. 10–11 классы",
+   "authors": "Алимов Ш.А., Колягин Ю.М., Ткачёва М.В. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "atan1011g11",
+   "grade": 11,
+   "subject": "geom",
+   "title": "Геометрия. 10–11 классы",
+   "authors": "Атанасян Л.С., Бутузов В.Ф., Кадомцев С.Б. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "rybch11",
+   "grade": 11,
+   "subject": "rus",
+   "title": "Русский язык. 10–11 классы",
+   "authors": "Рыбченкова Л.М., Александрова О.М., Нарушевич А.Г. и др.",
+   "parts": [
+    {
+     "n": 1,
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "demomath5",
+   "grade": 5,
+   "subject": "demo",
+   "title": "Математика. примеры решений",
+   "authors": "Задачи составлены для примера",
+   "parts": [
+    {
+     "n": 1,
+     "pages": [
+      {
+       "p": 10,
+       "tasks": [
+        {
+         "n": 1,
+         "q": "Вычислите: 348 + 275.",
+         "steps": [
+          "Складываем единицы: 8 + 5 = 13, пишем 3, 1 переносим в десятки.",
+          "Десятки: 4 + 7 + 1 = 12, пишем 2, 1 переносим в сотни.",
+          "Сотни: 3 + 2 + 1 = 6."
+         ],
+         "a": "623"
+        },
+        {
+         "n": 2,
+         "q": "Вычислите: 1000 − 457.",
+         "steps": [
+          "Удобно вычесть по частям: 1000 − 400 = 600.",
+          "600 − 57 = 543."
+         ],
+         "a": "543"
+        },
+        {
+         "n": 3,
+         "q": "В классе 28 учеников, девочек на 4 больше, чем мальчиков. Сколько мальчиков?",
+         "steps": [
+          "Если убрать 4 «лишних» девочки, мальчиков и девочек станет поровну: 28 − 4 = 24.",
+          "Мальчиков половина от 24: 24 : 2 = 12.",
+          "Проверка: девочек 12 + 4 = 16, всего 12 + 16 = 28."
+         ],
+         "a": "12 мальчиков"
+        }
+       ]
+      },
+      {
+       "p": 11,
+       "tasks": [
+        {
+         "n": 4,
+         "q": "Найдите периметр прямоугольника со сторонами 7 см и 12 см.",
+         "steps": [
+          "Периметр прямоугольника: P = 2 · (a + b).",
+          "P = 2 · (7 + 12) = 2 · 19 = 38 см."
+         ],
+         "a": "38 см"
+        },
+        {
+         "n": 5,
+         "q": "Найдите площадь того же прямоугольника.",
+         "steps": [
+          "Площадь прямоугольника: S = a · b.",
+          "S = 7 · 12 = 84 см²."
+         ],
+         "a": "84 см²"
+        },
+        {
+         "n": 6,
+         "q": "Решите уравнение: x + 35 = 92.",
+         "steps": [
+          "Неизвестное слагаемое = сумма − известное слагаемое.",
+          "x = 92 − 35 = 57.",
+          "Проверка: 57 + 35 = 92."
+         ],
+         "a": "x = 57"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "pages": [
+      {
+       "p": 5,
+       "tasks": [
+        {
+         "n": 7,
+         "q": "Сократите дробь 12/18.",
+         "steps": [
+          "Наибольший общий делитель 12 и 18 равен 6.",
+          "12 : 6 = 2, 18 : 6 = 3."
+         ],
+         "a": "2/3"
+        },
+        {
+         "n": 8,
+         "q": "Сравните дроби 3/4 и 5/8.",
+         "steps": [
+          "Приводим к знаменателю 8: 3/4 = 6/8.",
+          "6/8 больше 5/8."
+         ],
+         "a": "3/4 > 5/8"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demorus3",
+   "grade": 3,
+   "subject": "demo",
+   "title": "Русский язык. примеры решений",
+   "authors": "Задачи составлены для примера",
+   "parts": [
+    {
+     "n": 1,
+     "pages": [
+      {
+       "p": 20,
+       "tasks": [
+        {
+         "n": 1,
+         "q": "Вставьте пропущенную букву: гр..за, сн..жок.",
+         "steps": [
+          "гроза — проверочное слово «грозы» (о под ударением).",
+          "снежок — проверочное слово «снег» (е под ударением)."
+         ],
+         "a": "гроза, снежок"
+        },
+        {
+         "n": 2,
+         "q": "Подберите проверочное слово: дуб, флаг.",
+         "steps": [
+          "Парный согласный на конце проверяем так, чтобы после него стоял гласный.",
+          "дуб — дубы, флаг — флаги."
+         ],
+         "a": "дубы, флаги"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demophys7",
+   "grade": 7,
+   "subject": "demo",
+   "title": "Физика. примеры решений",
+   "authors": "Задачи составлены для примера",
+   "parts": [
+    {
+     "n": 1,
+     "pages": [
+      {
+       "p": 34,
+       "tasks": [
+        {
+         "n": 1,
+         "q": "Велосипедист проехал 18 км за 1,5 ч. Найдите его скорость.",
+         "steps": [
+          "Скорость: v = s / t.",
+          "v = 18 км / 1,5 ч = 12 км/ч."
+         ],
+         "a": "12 км/ч"
+        },
+        {
+         "n": 2,
+         "q": "Какой путь пройдёт пешеход за 2 ч при скорости 5 км/ч?",
+         "steps": [
+          "Путь: s = v · t.",
+          "s = 5 км/ч · 2 ч = 10 км."
+         ],
+         "a": "10 км"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const app = document.getElementById('app');
+const S = {g:null, s:null, b:null, c:null, p:null, n:null};
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const book = () => D.books.find(x => x.id === S.b);
+const part = () => book()?.parts.find(x => x.n === S.c);
+const page = () => part()?.pages.find(x => x.p === S.p);
+const task = () => page()?.tasks.find(x => x.n === S.n);
+const grades = Array.from({length:11}, (_, i) => i + 1);
+const hasGrade = g => D.books.some(b => b.grade === g);
+
+function chip(label, act, val, on, dis){
+  return `<button class="chip" data-act="${act}" data-v="${esc(val)}" aria-pressed="${on}"${dis ? ' disabled title="Скоро"' : ''}>${esc(label)}</button>`;
+}
+function step(num, title, body){ return `<section class="step"><h2><b>${num}</b>${title}</h2>${body}</section>`; }
+
+function render(){
+  let h = step(1, 'Класс', `<div class="chips">${grades.map(g => chip(g, 'g', g, S.g === g, !hasGrade(g))).join('')}</div>`);
+  if (S.g){
+    const subs = [...new Set(D.books.filter(b => b.grade === S.g).map(b => b.subject))];
+    h += step(2, 'Предмет', `<div class="chips">${subs.map(s => chip(D.subjects[s] || s, 's', s, S.s === s)).join('')}</div>`);
+  }
+  if (S.s){
+    const bs = D.books.filter(b => b.grade === S.g && b.subject === S.s);
+    h += step(3, 'Учебник', `<div class="books">${bs.map(b => { const k = count(b); return `<button class="book" data-act="b" data-v="${b.id}" aria-pressed="${S.b === b.id}"><strong>${esc(b.title)}</strong><small>${esc(b.authors)}${b.parts.length > 1 ? ' · в ' + b.parts.length + ' частях' : ''}</small><small class="cnt">${k ? 'Решений: ' + k : 'Решения скоро появятся'}</small></button>`; }).join('')}</div>`);
+  }
+  if (S.b){
+    const ps = book().parts;
+    if (ps.length > 1) h += step(4, 'Часть', `<div class="chips">${ps.map(p => chip(p.n + ' часть', 'c', p.n, S.c === p.n)).join('')}</div>`);
+  }
+  if (S.c){
+    const pg = part().pages;
+    h += step(ps_num(5), 'Страница', pg.length
+      ? `<div class="chips">${pg.map(p => chip('стр. ' + p.p, 'p', p.p, S.p === p.p)).join('')}</div>`
+      : `<p class="empty">К этой части решения пока не добавлены. Мы скоро их выложим.</p>`);
+  }
+  if (S.p){
+    const ts = page().tasks;
+    h += step(ps_num(6), 'Номер', `<div class="chips">${ts.map(t => chip('№ ' + t.n, 'n', t.n, S.n === t.n)).join('')}</div>`);
+  }
+  if (S.n) h += answer();
+  else if (S.p) h += `<p class="hint">Выбери номер задания.</p>`;
+  app.innerHTML = h;
+}
+function count(b){ return b.parts.reduce((s, c) => s + c.pages.reduce((t, p) => t + p.tasks.length, 0), 0); }
+function ps_num(n){ return book() && book().parts.length > 1 ? n : n - 1; }
+
+function answer(){
+  const t = task(); if (!t) return '';
+  const all = part().pages.flatMap(p => p.tasks.map(x => ({p:p.p, n:x.n})));
+  const i = all.findIndex(x => x.p === S.p && x.n === S.n);
+  const prev = all[i - 1], next = all[i + 1];
+  const b = book();
+  return `<article class="answer" aria-live="polite">
+    <h3>Номер ${esc(t.n)}</h3>
+    <p class="where">${esc(D.subjects[b.subject])}, ${b.grade} класс · ${esc(b.title)} · ${b.parts.length > 1 ? S.c + ' часть · ' : ''}страница ${S.p}</p>
+    ${t.q ? `<div class="cond"><b>Условие</b>${esc(t.q)}</div>` : ''}
+    <ol class="sol">${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+    <div class="res"><span>Ответ:</span>${esc(t.a)}</div>
+    <div class="nav">
+      ${prev ? `<button class="chip" data-act="go" data-v="${prev.p}|${prev.n}">← № ${esc(prev.n)}</button>` : '<span></span>'}
+      ${next ? `<button class="chip" data-act="go" data-v="${next.p}|${next.n}">№ ${esc(next.n)} →</button>` : ''}
+    </div>
+  </article>`;
+}
+
+function set(k, v){
+  const order = ['g','s','b','c','p','n'];
+  S[k] = v;
+  order.slice(order.indexOf(k) + 1).forEach(x => S[x] = null);
+  if (k === 's'){ const bs = D.books.filter(b => b.grade === S.g && b.subject === S.s); if (bs.length === 1) S.b = bs[0].id; }
+  if (S.b && !S.c && book().parts.length === 1) S.c = book().parts[0].n;
+  if (k === 'g'){ const subs = [...new Set(D.books.filter(b => b.grade === S.g).map(b => b.subject))]; if (subs.length === 1) set('s', subs[0]); }
+}
+
+function toHash(){
+  const parts = [];
+  if (S.g) parts.push('k' + S.g);
+  if (S.s) parts.push(S.s);
+  if (S.b) parts.push(S.b);
+  if (S.c) parts.push('c' + S.c);
+  if (S.p) parts.push('s' + S.p);
+  if (S.n) parts.push('n' + S.n);
+  const h = parts.join('-');
+  if (location.hash.slice(1) !== h) history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
+  try { localStorage.setItem('gdz-last', h); } catch(e) {}
+}
+function fromHash(h){
+  Object.keys(S).forEach(k => S[k] = null);
+  if (!h) return;
+  const a = h.split('-');
+  const g = +((a[0] || '').slice(1)); if (!hasGrade(g)) return; S.g = g;
+  if (a[1] && D.books.some(b => b.grade === g && b.subject === a[1])) S.s = a[1]; else return;
+  if (a[2] && D.books.some(b => b.id === a[2] && b.grade === g && b.subject === S.s)) S.b = a[2]; else { set('s', S.s); return; }
+  const c = +((a[3] || '').slice(1)); if (book().parts.some(p => p.n === c)) S.c = c; else { if (book().parts.length === 1) S.c = book().parts[0].n; return; }
+  const p = +((a[4] || '').slice(1)); if (part().pages.some(x => x.p === p)) S.p = p; else return;
+  const n = +((a[5] || '').slice(1)); if (page().tasks.some(x => x.n === n)) S.n = n;
+}
+
+app.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  const {act, v} = el.dataset;
+  if (act === 'go'){ const [p, n] = v.split('|').map(Number); S.p = p; S.n = n; }
+  else set(act, ['g','c','p','n'].includes(act) ? +v : v);
+  toHash(); render();
+  if (act === 'n' || act === 'go') document.querySelector('.answer')?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+});
+
+document.getElementById('jump').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = +document.getElementById('jumpIn').value.replace(/\D/g, '');
+  if (!n) return;
+  const pool = S.b ? [book()] : D.books.filter(b => (!S.g || b.grade === S.g) && (!S.s || b.subject === S.s));
+  const cands = [];
+  for (const b of pool) for (const c of b.parts) for (const p of c.pages) for (const t of p.tasks) if (t.n === n) cands.push({b, c, p, t});
+  cands.sort((x, y) => (y.c.n === S.c) - (x.c.n === S.c));
+  for (const {b, c, p, t} of cands){
+    {
+      Object.assign(S, {g:b.grade, s:b.subject, b:b.id, c:c.n, p:p.p, n:t.n});
+      toHash(); render(); document.querySelector('.answer')?.scrollIntoView({block:'start'}); return;
+    }
+  }
+  alertBox('Номер ' + n + ' не найден в выбранном учебнике.');
+});
+function alertBox(msg){
+  render();
+  app.insertAdjacentHTML('beforeend', `<p class="hint" role="status">${esc(msg)}</p>`);
+}
+
+window.addEventListener('hashchange', () => { fromHash(location.hash.slice(1)); render(); });
+let start = location.hash.slice(1);
+if (!start){ try { start = localStorage.getItem('gdz-last') || ''; } catch(e) {} }
+fromHash(start); toHash(); render();
+}
+</script>
+</body>
+</html>
