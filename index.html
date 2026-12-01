@@ -64,6 +64,15 @@ ol.sol li{margin:6px 0}
 .nav .chip{font-weight:600}
 .hint{color:var(--muted);font-size:15px;margin-top:10px}
 .demo-note{font-size:14px;color:var(--muted);margin:18px 0 0}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.icon{min-width:44px;padding:8px 10px;font-size:18px;line-height:1}
+.self{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted);margin:0 0 14px;cursor:pointer;width:fit-content}
+.self input{min-height:0;width:20px;height:20px;accent-color:var(--blue)}
+details.hide>summary{list-style:none;display:inline-flex;align-items:center;font-weight:800;color:#fff;background:var(--blue);border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;margin-bottom:16px}
+details.hide>summary::-webkit-details-marker{display:none}
+details.hide[open]>summary{background:var(--paper);color:var(--blue);border:2px solid var(--blue)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:700;z-index:10}
+.stats{color:var(--blue);font-weight:700}
 footer{color:var(--muted);font-size:14px;padding-bottom:32px;text-align:center}
 @media(max-width:600px){.jump input{width:96px}.logo{font-size:30px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -72,16 +81,19 @@ footer{color:var(--muted);font-size:14px;padding-bottom:32px;text-align:center}
 <body>
 <header><div class="wrap top">
   <a class="logo" href="#">ГДЗ от <span>Кирюхи</span></a>
-  <form class="jump" id="jump" aria-label="Быстрый переход к номеру">
-    <input id="jumpIn" inputmode="numeric" placeholder="№ задания" aria-label="Номер задания">
-    <button class="chip" type="submit">Найти</button>
-  </form>
+  <div class="tools">
+    <form class="jump" id="jump" aria-label="Быстрый переход к номеру">
+      <input id="jumpIn" inputmode="numeric" placeholder="№ задания" aria-label="Номер задания">
+      <button class="chip" type="submit">Найти</button>
+    </form>
+    <button class="chip icon" id="theme" type="button" aria-label="Сменить тему" title="Сменить тему">◐</button>
+  </div>
 </div></header>
 
 <main class="wrap">
   <div class="sheet">
     <h1>Готовые домашние задания</h1>
-    <p class="sub">Выбери класс, учебник, страницу и номер: решение с объяснением появится ниже.</p>
+    <p class="sub">Выбери класс, учебник, страницу и номер: решение с объяснением появится ниже. <span class="stats" id="stats"></span></p>
     <div id="app"></div>
   </div>
 </main>
@@ -677,6 +689,308 @@ footer{color:var(--muted);font-size:14px;padding-bottom:32px;text-align:center}
           "s = 5 км/ч · 2 ч = 10 км."
          ],
          "a": "10 км"
+        },
+        {
+         "n": 3,
+         "q": "Масса бруска 540 г, объём 200 см³. Найдите плотность.",
+         "steps": [
+          "Плотность: ρ = m / V.",
+          "ρ = 540 г / 200 см³ = 2,7 г/см³.",
+          "Такая плотность у алюминия."
+         ],
+         "a": "2,7 г/см³"
+        },
+        {
+         "n": 4,
+         "q": "Какая сила тяжести действует на тело массой 3 кг? (g ≈ 10 Н/кг)",
+         "steps": [
+          "Сила тяжести: F = m · g.",
+          "F = 3 кг · 10 Н/кг = 30 Н."
+         ],
+         "a": "30 Н"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demomath2",
+   "grade": 2,
+   "subject": "demo",
+   "title": "Математика. примеры решений",
+   "authors": "Задачи составлены для примера",
+   "parts": [
+    {
+     "n": 1,
+     "pages": [
+      {
+       "p": 8,
+       "tasks": [
+        {
+         "n": 1,
+         "q": "Вычислите: 37 + 25.",
+         "steps": [
+          "Разложим 25 на 20 и 5.",
+          "37 + 20 = 57.",
+          "57 + 5 = 62."
+         ],
+         "a": "62"
+        },
+        {
+         "n": 2,
+         "q": "У Маши было 50 рублей. Она купила тетрадь за 18 рублей. Сколько денег осталось?",
+         "steps": [
+          "Чтобы узнать остаток, вычитаем: 50 − 18.",
+          "50 − 10 = 40, 40 − 8 = 32."
+         ],
+         "a": "32 рубля"
+        },
+        {
+         "n": 3,
+         "q": "Вычислите: 6 · 3 и 18 : 3.",
+         "steps": [
+          "6 · 3 — это 6 + 6 + 6 = 18.",
+          "Деление обратно умножению: если 6 · 3 = 18, то 18 : 3 = 6."
+         ],
+         "a": "18; 6"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demomath4",
+   "grade": 4,
+   "subject": "demo",
+   "title": "Математика. примеры решений",
+   "authors": "Задачи составлены для примера",
+   "parts": [
+    {
+     "n": 1,
+     "pages": [
+      {
+       "p": 15,
+       "tasks": [
+        {
+         "n": 1,
+         "q": "Вычислите: 2408 : 4.",
+         "steps": [
+          "24 сотни : 4 = 6 сотен.",
+          "0 десятков : 4 = 0 десятков.",
+          "8 единиц : 4 = 2 единицы."
+         ],
+         "a": "602"
+        },
+        {
+         "n": 2,
+         "q": "Поезд ехал 3 ч со скоростью 80 км/ч. Какое расстояние он проехал?",
+         "steps": [
+          "Расстояние = скорость · время.",
+          "80 · 3 = 240 км."
+         ],
+         "a": "240 км"
+        },
+        {
+         "n": 3,
+         "q": "Сколько минут в 2 ч 15 мин?",
+         "steps": [
+          "В 1 часе 60 минут, значит в 2 часах 120 минут.",
+          "120 + 15 = 135 минут."
+         ],
+         "a": "135 мин"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demorus5",
+   "grade": 5,
+   "subject": "demo",
+   "title": "Русский язык. примеры решений",
+   "authors": "Задачи составлены для примера",
+   "parts": [
+    {
+     "n": 1,
+     "pages": [
+      {
+       "p": 42,
+       "tasks": [
+        {
+         "n": 1,
+         "q": "Вставьте -тся или -ться: Он учи..ся в пятом классе. Надо учи..ся хорошо.",
+         "steps": [
+          "Задаём вопрос к глаголу. «Он (что делает?) учится» — в вопросе нет ь, пишем -тся.",
+          "«Надо (что делать?) учиться» — в вопросе есть ь, пишем -ться."
+         ],
+         "a": "учится; учиться"
+        },
+        {
+         "n": 2,
+         "q": "Объясните написание: (не)был, (не)навидеть.",
+         "steps": [
+          "«Не был» — с глаголами не пишется раздельно.",
+          "«Ненавидеть» — без не не употребляется, поэтому слитно."
+         ],
+         "a": "не был; ненавидеть"
+        },
+        {
+         "n": 3,
+         "q": "Разберите по составу слово «подснежник».",
+         "steps": [
+          "Приставка: под-.",
+          "Корень: -снеж- (снег, снежный).",
+          "Суффикс: -ник-.",
+          "Окончание нулевое, основа: подснежник."
+         ],
+         "a": "под-снеж-ник-[ ]"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demogeom7",
+   "grade": 7,
+   "subject": "demo",
+   "title": "Геометрия. примеры решений",
+   "authors": "Задачи составлены для примера",
+   "parts": [
+    {
+     "n": 1,
+     "pages": [
+      {
+       "p": 50,
+       "tasks": [
+        {
+         "n": 5,
+         "q": "Два угла треугольника равны 45° и 75°. Найдите третий угол.",
+         "steps": [
+          "Сумма углов треугольника равна 180°.",
+          "180° − 45° − 75° = 60°."
+         ],
+         "a": "60°"
+        },
+        {
+         "n": 6,
+         "q": "Один из смежных углов на 40° больше другого. Найдите эти углы.",
+         "steps": [
+          "Сумма смежных углов 180°. Пусть меньший угол x, тогда больший x + 40°.",
+          "x + x + 40° = 180°, 2x = 140°, x = 70°.",
+          "Больший угол: 70° + 40° = 110°."
+         ],
+         "a": "70° и 110°"
+        },
+        {
+         "n": 7,
+         "q": "Периметр равнобедренного треугольника 32 см, основание 10 см. Найдите боковую сторону.",
+         "steps": [
+          "Боковые стороны равны, их сумма: 32 − 10 = 22 см.",
+          "Одна боковая сторона: 22 : 2 = 11 см."
+         ],
+         "a": "11 см"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demoalg8",
+   "grade": 8,
+   "subject": "demo",
+   "title": "Алгебра. примеры решений",
+   "authors": "Задачи составлены для примера",
+   "parts": [
+    {
+     "n": 1,
+     "pages": [
+      {
+       "p": 120,
+       "tasks": [
+        {
+         "n": 1,
+         "q": "Решите уравнение: x² − 5x + 6 = 0.",
+         "steps": [
+          "a = 1, b = −5, c = 6. Дискриминант: D = b² − 4ac = 25 − 24 = 1.",
+          "x₁ = (5 + 1) / 2 = 3, x₂ = (5 − 1) / 2 = 2.",
+          "Проверка по теореме Виета: 3 + 2 = 5, 3 · 2 = 6."
+         ],
+         "a": "x = 2; x = 3"
+        },
+        {
+         "n": 2,
+         "q": "Упростите: √50 − √18.",
+         "steps": [
+          "√50 = √(25 · 2) = 5√2.",
+          "√18 = √(9 · 2) = 3√2.",
+          "5√2 − 3√2 = 2√2."
+         ],
+         "a": "2√2"
+        },
+        {
+         "n": 3,
+         "q": "Решите неравенство: 3x − 7 > 2.",
+         "steps": [
+          "Переносим −7 в правую часть: 3x > 9.",
+          "Делим на 3 (положительное число, знак не меняется): x > 3."
+         ],
+         "a": "x > 3, то есть (3; +∞)"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demoalg10",
+   "grade": 10,
+   "subject": "demo",
+   "title": "Алгебра. примеры решений",
+   "authors": "Задачи составлены для примера",
+   "parts": [
+    {
+     "n": 1,
+     "pages": [
+      {
+       "p": 64,
+       "tasks": [
+        {
+         "n": 1,
+         "q": "Вычислите: log₂ 32.",
+         "steps": [
+          "Ищем степень, в которую нужно возвести 2, чтобы получить 32.",
+          "2⁵ = 32."
+         ],
+         "a": "5"
+        },
+        {
+         "n": 2,
+         "q": "Решите уравнение: 3^(x+1) = 27.",
+         "steps": [
+          "27 = 3³, значит 3^(x+1) = 3³.",
+          "Основания равны, приравниваем показатели: x + 1 = 3, x = 2."
+         ],
+         "a": "x = 2"
+        },
+        {
+         "n": 3,
+         "q": "Найдите производную: f(x) = x³ − 4x + 1.",
+         "steps": [
+          "(x³)′ = 3x², (4x)′ = 4, производная константы равна 0.",
+          "f′(x) = 3x² − 4."
+         ],
+         "a": "f′(x) = 3x² − 4"
         }
        ]
       }
@@ -693,6 +1007,7 @@ footer{color:var(--muted);font-size:14px;padding-bottom:32px;text-align:center}
 const D = JSON.parse(document.getElementById('data').textContent);
 const app = document.getElementById('app');
 const S = {g:null, s:null, b:null, c:null, p:null, n:null};
+let selfCheck = false; try { selfCheck = !!localStorage.getItem('gdz-self'); } catch(e) {}
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const book = () => D.books.find(x => x.id === S.b);
 const part = () => book()?.parts.find(x => x.n === S.c);
@@ -747,11 +1062,15 @@ function answer(){
     <h3>Номер ${esc(t.n)}</h3>
     <p class="where">${esc(D.subjects[b.subject])}, ${b.grade} класс · ${esc(b.title)} · ${b.parts.length > 1 ? S.c + ' часть · ' : ''}страница ${S.p}</p>
     ${t.q ? `<div class="cond"><b>Условие</b>${esc(t.q)}</div>` : ''}
+    <label class="self"><input type="checkbox" data-act="self"${selfCheck ? ' checked' : ''}> Сначала решу сам (спрятать решение)</label>
+    ${selfCheck ? '<details class="hide"><summary>Показать решение</summary>' : ''}
     <ol class="sol">${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
     <div class="res"><span>Ответ:</span>${esc(t.a)}</div>
+    ${selfCheck ? '</details>' : ''}
     <div class="nav">
       ${prev ? `<button class="chip" data-act="go" data-v="${prev.p}|${prev.n}">← № ${esc(prev.n)}</button>` : '<span></span>'}
-      ${next ? `<button class="chip" data-act="go" data-v="${next.p}|${next.n}">№ ${esc(next.n)} →</button>` : ''}
+      <button class="chip" data-act="copy">🔗 Ссылка на номер</button>
+      ${next ? `<button class="chip" data-act="go" data-v="${next.p}|${next.n}">№ ${esc(next.n)} →</button>` : '<span></span>'}
     </div>
   </article>`;
 }
@@ -792,6 +1111,8 @@ function fromHash(h){
 app.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
   const {act, v} = el.dataset;
+  if (act === 'self'){ selfCheck = el.checked; try { localStorage.setItem('gdz-self', selfCheck ? '1' : ''); } catch(e) {} render(); return; }
+  if (act === 'copy'){ copyLink(); return; }
   if (act === 'go'){ const [p, n] = v.split('|').map(Number); S.p = p; S.n = n; }
   else set(act, ['g','c','p','n'].includes(act) ? +v : v);
   toHash(); render();
@@ -818,6 +1139,30 @@ function alertBox(msg){
   render();
   app.insertAdjacentHTML('beforeend', `<p class="hint" role="status">${esc(msg)}</p>`);
 }
+
+function toast(msg){
+  document.querySelector('.toast')?.remove();
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 1800);
+}
+function copyLink(){
+  const url = location.href;
+  const done = () => toast('Ссылка скопирована');
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(done, () => prompt('Скопируй ссылку:', url));
+  else prompt('Скопируй ссылку:', url);
+}
+
+const root = document.documentElement;
+try { const th = localStorage.getItem('gdz-theme'); if (th) root.dataset.theme = th; } catch(e) {}
+document.getElementById('theme').addEventListener('click', () => {
+  const cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  root.dataset.theme = cur === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('gdz-theme', root.dataset.theme); } catch(e) {}
+});
+
+const total = D.books.reduce((s, b) => s + count(b), 0);
+const word = n => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'решение' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'решения' : 'решений'; };
+document.getElementById('stats').textContent = `Уже ${total} ${word(total)}.`;
 
 window.addEventListener('hashchange', () => { fromHash(location.hash.slice(1)); render(); });
 let start = location.hash.slice(1);
